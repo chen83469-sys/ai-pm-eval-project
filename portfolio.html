@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 面试复盘助手 | 作品说明</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f6efe6;
+        --panel: rgba(255, 252, 247, 0.94);
+        --ink: #1e1a17;
+        --muted: #6a5a4c;
+        --line: rgba(77, 57, 37, 0.14);
+        --accent: #17655b;
+        --accent-soft: rgba(23, 101, 91, 0.1);
+        --shadow: 0 20px 55px rgba(79, 56, 33, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(255, 255, 255, 0.72), transparent 36%),
+          linear-gradient(135deg, #f8f2e8 0%, #ebdcc8 100%);
+      }
+
+      .page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 42px 20px 80px;
+      }
+
+      .hero,
+      .panel {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero {
+        padding: 30px;
+      }
+
+      .eyebrow {
+        margin: 0 0 10px;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: clamp(32px, 5vw, 52px);
+        line-height: 1.03;
+      }
+
+      h2 {
+        font-size: 21px;
+        margin-bottom: 14px;
+      }
+
+      h3 {
+        font-size: 16px;
+        margin-bottom: 8px;
+      }
+
+      .subcopy,
+      .muted {
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .subcopy {
+        margin-top: 16px;
+        max-width: 780px;
+        font-size: 16px;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .button.primary {
+        color: var(--accent);
+        background: var(--accent-soft);
+        border-color: rgba(23, 101, 91, 0.24);
+        font-weight: 700;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin-top: 18px;
+      }
+
+      .panel {
+        padding: 22px;
+      }
+
+      .wide {
+        grid-column: 1 / -1;
+      }
+
+      .list {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      .list li {
+        margin-top: 8px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .quote {
+        padding: 16px 18px;
+        border-radius: 8px;
+        background: rgba(23, 101, 91, 0.08);
+        color: var(--accent);
+        font-weight: 600;
+        line-height: 1.72;
+      }
+
+      .nested-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      @media (max-width: 860px) {
+        .grid,
+        .nested-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">AI PM 个人作品</p>
+        <h1>AI 面试复盘助手</h1>
+        <p class="subcopy">
+          这是我基于“AI 功能评测台”做出来的默认案例。它不是一个普通的面试回答生成器，而是一个帮助产品经理设计、
+          评测和迭代 AI 功能的工作台。默认场景之所以选择“AI 面试复盘助手”，是因为它既贴近我自己正在准备 AI PM 面试的真实需求，
+          也特别适合展示 AI 产品经理最核心的判断能力。
+        </p>
+        <div class="actions">
+          <a class="button primary" href="./index.html">打开作品原型</a>
+          <a class="button" href="./interview-script.html">打开面试介绍稿</a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>这个作品到底在做什么</h2>
+          <p class="muted">
+            它的核心不是“帮用户写一个更好的 Prompt”，也不是“做一个会聊天的 AI 助手”。
+            我真正想解决的问题是：一个 AI 功能做出来之后，我们怎么系统地判断它到底好不好、稳不稳定、能不能上线。
+          </p>
+          <p class="muted" style="margin-top: 10px;">
+            所以我把这个产品设计成一个 AI 功能评测与上线决策工作台，并把默认案例换成了“AI 面试复盘助手”。
+            用户输入面试题、候选人回答、岗位要求后，系统不是只帮忙润色答案，而是判断回答是否真正体现了岗位所需要的产品思维、
+            AI 理解、结构化表达和商业判断。
+          </p>
+        </article>
+
+        <article class="panel">
+          <h2>为什么这个选题适合 AI PM 面试</h2>
+          <ul class="list">
+            <li>它贴近我自己的真实使用场景，不会显得为了做项目而做项目。</li>
+            <li>它天然要求定义质量标准，而不是只看生成效果。</li>
+            <li>它很适合展示评测、失败模式、回归集和迭代闭环。</li>
+            <li>它比泛泛的聊天助手更能体现 AI 产品经理的判断力。</li>
+          </ul>
+        </article>
+
+        <article class="panel wide">
+          <h2>这个作品的核心思路</h2>
+          <div class="quote">
+            我做这个项目，不是为了证明我能接一个大模型 API，而是为了证明我知道如何判断一个 AI 功能是否真的具备上线条件。
+          </div>
+          <div class="nested-grid">
+            <div class="panel">
+              <h3>1. 先定义场景，不急着写 Prompt</h3>
+              <p class="muted">
+                我先明确目标用户、任务目标、理想输出、不能做什么、成功标准和风险边界。这一步对应的是 AI PM 最基础的能力：
+                把问题定义清楚。
+              </p>
+            </div>
+            <div class="panel">
+              <h3>2. 把 Prompt 做成版本资产</h3>
+              <p class="muted">
+                Prompt 不是一次性的文本，而是可版本化管理的产品资产。每次修改都能回看改了什么，为什么改。
+              </p>
+            </div>
+            <div class="panel">
+              <h3>3. 用测试集和回归集来评估</h3>
+              <p class="muted">
+                我把案例沉淀成基础集、边界集和回归集，强调评测不是试几条输入，而是把测试资产持续积累下来。
+              </p>
+            </div>
+            <div class="panel">
+              <h3>4. 不让模型自己评自己</h3>
+              <p class="muted">
+                我把被测模型和评测模型拆开，尽量贴近真实的 eval 流程，而不是让模型一边回答一边给自己打分。
+              </p>
+            </div>
+            <div class="panel">
+              <h3>5. 不只看总分，还看失败模式</h3>
+              <p class="muted">
+                我加了案例对比、失败模式聚类和回归重点，让结果不只是“分高分低”，而是能看出问题究竟集中在哪一类。
+              </p>
+            </div>
+            <div class="panel">
+              <h3>6. 结果必须转成下一轮动作</h3>
+              <p class="muted">
+                评测结果最后会进入 Guardrails、下一轮优化计划和回归测试重点，而不是停留在一份报告里。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>原型结构</h2>
+          <ul class="list">
+            <li>场景定义</li>
+            <li>Prompt 版本</li>
+            <li>测试集</li>
+            <li>实验运行</li>
+            <li>结果对比</li>
+            <li>上线决策</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h2>我最想让面试官看到什么</h2>
+          <ul class="list">
+            <li>我会定义 AI 功能的质量标准。</li>
+            <li>我理解 eval、回归、失败模式和上线门槛。</li>
+            <li>我能把分析结果转成下一轮可执行动作。</li>
+            <li>我不是只会做 demo，而是会想产品化闭环。</li>
+          </ul>
+        </article>
+
+        <article class="panel wide">
+          <h2>怎么把它变成公开作品链接</h2>
+          <p class="muted">
+            可以，而且这套项目现在本身就是静态网页结构，非常适合做成公开链接。最省心的办法是 GitHub Pages，
+            其次是 Vercel、Netlify 或 Cloudflare Pages。
+          </p>
+          <p class="muted" style="margin-top: 10px;">
+            如果你是第一次发布作品，我建议直接走 GitHub Pages：先把这个文件夹上传到 GitHub 仓库，再在仓库设置里开启 Pages，
+            几分钟后就能得到一个别人可以访问的链接。
+          </p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

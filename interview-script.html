@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 面试复盘助手 | 面试介绍稿</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: #f5efe7;
+        color: #201a16;
+      }
+
+      .page {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 20px 72px;
+      }
+
+      .hero,
+      .card {
+        background: rgba(255, 252, 247, 0.95);
+        border: 1px solid rgba(71, 54, 36, 0.14);
+        border-radius: 10px;
+        box-shadow: 0 18px 48px rgba(78, 55, 32, 0.1);
+      }
+
+      .hero {
+        padding: 28px;
+      }
+
+      .card {
+        padding: 22px;
+        margin-top: 18px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      h2 {
+        font-size: 22px;
+        margin-bottom: 12px;
+      }
+
+      h3 {
+        font-size: 17px;
+        margin-bottom: 8px;
+      }
+
+      .eyebrow {
+        color: #17655b;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin-bottom: 10px;
+      }
+
+      .muted {
+        color: #695a4d;
+        line-height: 1.78;
+      }
+
+      .actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(71, 54, 36, 0.14);
+        text-decoration: none;
+        color: #201a16;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .button.primary {
+        background: rgba(23, 101, 91, 0.1);
+        color: #17655b;
+        font-weight: 700;
+      }
+
+      .quote {
+        margin-top: 12px;
+        padding: 16px 18px;
+        border-radius: 8px;
+        background: rgba(23, 101, 91, 0.08);
+        color: #17655b;
+        line-height: 1.72;
+        font-weight: 600;
+      }
+
+      ul,
+      ol {
+        margin: 0;
+        padding-left: 20px;
+      }
+
+      li {
+        margin-top: 8px;
+        color: #695a4d;
+        line-height: 1.74;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <p class="eyebrow">面试用材料</p>
+        <h1>AI 面试复盘助手</h1>
+        <p class="muted" style="margin-top: 14px;">
+          这是一版适合你面试时直接练习的项目介绍稿。你可以先练 1 分钟版，再练 3 分钟版。
+        </p>
+        <div class="actions">
+          <a class="button primary" href="./index.html">打开作品原型</a>
+          <a class="button" href="./portfolio.html">打开作品说明</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>1 分钟版本</h2>
+        <p class="muted">
+          我做了一个叫“AI 功能评测台”的个人项目，默认场景是 AI 面试复盘助手。
+          我想解决的问题是，很多 AI 产品可以很快做出一个会回答的原型，但团队很难系统判断这个功能到底能不能稳定上线。
+          所以我把一个 AI 功能拆成场景定义、Prompt 版本、测试集、实验运行、结果对比和上线决策这条完整链路。
+          这个项目里我最想体现的是，AI 产品经理不只是会接模型 API，而是会定义质量标准、识别失败模式，并把评测结果转成下一轮迭代动作。
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>3 分钟版本</h2>
+        <p class="muted">
+          这个项目叫“AI 功能评测台”，我把它设计成一个面向 AI 产品经理的实验与决策工作台，默认案例是 AI 面试复盘助手。
+          我选择这个场景，是因为它既贴近我自己正在准备 AI PM 面试的真实需求，也很适合展示 AI 产品经理最核心的能力：
+          不是单纯看模型能不能生成内容，而是要判断一个 AI 功能在具体业务场景里是否真的可用、稳定、可上线。
+        </p>
+        <p class="muted" style="margin-top: 10px;">
+          我做这个项目的出发点是，我发现很多 AI 原型都能很快做出来，但团队真正缺的是一套判断标准：
+          什么情况下算表现不错，什么情况下需要继续优化，什么问题是一票否决，哪些失败案例要沉淀成回归测试资产。
+          所以我把产品拆成了六个模块：场景定义、Prompt 版本、测试集、实验运行、结果对比和上线决策。
+        </p>
+        <p class="muted" style="margin-top: 10px;">
+          其中我觉得最能体现 AI PM 思维的有三点。第一，我没有让模型自己评自己，而是把被测模型和评测模型拆开，更贴近真实 eval 流程。
+          第二，我把 Prompt、测试集和实验结果都做成版本化资产，强调评测不是一次性的，而是一个可持续迭代的闭环。
+          第三，我做了失败模式聚类和待处理项池，让评测结果可以直接进入 Guardrails、回归集和下一轮优化计划。
+        </p>
+        <p class="muted" style="margin-top: 10px;">
+          如果继续往下做，我会进一步补更严格的评分标准和更真实的数据闭环，比如导入真实用户反馈或真实面试记录，
+          让这套评测体系更接近生产环境。
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>项目亮点总结</h2>
+        <ul>
+          <li>选题贴近 AI PM 面试场景，不空泛，用户价值明确。</li>
+          <li>不是普通 Prompt 工具，而是 AI 功能评测与上线决策工作台。</li>
+          <li>有 Prompt 版本、测试集、实验记录和结果对比，体现实验闭环思维。</li>
+          <li>被测模型和评测模型分离，更接近真实 eval 架构。</li>
+          <li>有失败模式聚类、回归重点和待处理项池，能把结果转成迭代动作。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>高频回答框架</h2>
+        <h3>为什么做这个项目</h3>
+        <div class="quote">
+          因为我发现很多 AI 产品原型都能很快做出来，但团队真正缺的是一套判断标准：什么时候算好，什么时候能上线，出了问题下一轮该怎么改。
+          所以我想做一个不是只会生成内容，而是能帮助 PM 判断 AI 功能质量和上线条件的工具。
+        </div>
+        <h3 style="margin-top: 16px;">这个项目最体现你什么能力</h3>
+        <div class="quote">
+          我觉得它最体现三点：第一，我会定义 AI 功能的质量标准；第二，我会设计评测闭环，包括版本、测试集和回归机制；第三，我会把评测结果转成下一轮可执行动作。
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

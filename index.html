@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 功能评测台</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="app-sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">AI 产品经理练习项目</p>
+          <h1>AI 功能评测台</h1>
+          <p class="brand-copy">把一个 AI 功能从场景定义推进到 Prompt 版本、测试集、实验对比和上线判断。</p>
+        </div>
+
+        <nav class="step-nav" aria-label="Workflow steps">
+          <button class="step-link is-active" data-step-link="scenario">
+            <span class="step-index">01</span>
+            <span><strong>场景</strong><small>定义业务目标与风险边界</small></span>
+          </button>
+          <button class="step-link" data-step-link="prompt">
+            <span class="step-index">02</span>
+            <span><strong>Prompt 版本</strong><small>保存、回看和比较提示词版本</small></span>
+          </button>
+          <button class="step-link" data-step-link="datasets">
+            <span class="step-index">03</span>
+            <span><strong>测试集</strong><small>沉淀基础集、边界集与回归集</small></span>
+          </button>
+          <button class="step-link" data-step-link="eval">
+            <span class="step-index">04</span>
+            <span><strong>实验运行</strong><small>记录每次评测配置与结果</small></span>
+          </button>
+          <button class="step-link" data-step-link="comparison">
+            <span class="step-index">05</span>
+            <span><strong>结果对比</strong><small>查看优化前后的变化</small></span>
+          </button>
+          <button class="step-link" data-step-link="report">
+            <span class="step-index">06</span>
+            <span><strong>上线决策</strong><small>基于 blocker 和回归结果做判断</small></span>
+          </button>
+        </nav>
+
+        <section class="summary-panel sidebar-settings">
+          <p class="panel-label">模型配置</p>
+          <div class="api-status-row">
+            <strong id="api-status-text">检测中</strong>
+            <span class="score-badge" id="api-status-badge">待配置</span>
+          </div>
+          <p class="brand-copy" id="api-status-copy">被测模型和评测模型可以来自不同公司。</p>
+          <form id="api-config-form" class="settings-form">
+            <label class="full-width">
+              <span>被测模型公司</span>
+              <select id="target-provider-input">
+                <option value="openai">OpenAI</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="groq">Groq</option>
+                <option value="together">Together</option>
+                <option value="deepseek">DeepSeek</option>
+              </select>
+            </label>
+            <label class="full-width">
+              <span>被测模型 API Key</span>
+              <input type="password" id="target-api-key-input" placeholder="按供应商填写 key" autocomplete="off" />
+            </label>
+            <label class="full-width">
+              <span>被测模型</span>
+              <input type="text" id="model-input" placeholder="gpt-5.4-mini" autocomplete="off" />
+            </label>
+            <label class="full-width">
+              <span>评测模型公司</span>
+              <select id="evaluator-provider-input">
+                <option value="openai">OpenAI</option>
+                <option value="openrouter">OpenRouter</option>
+                <option value="groq">Groq</option>
+                <option value="together">Together</option>
+                <option value="deepseek">DeepSeek</option>
+              </select>
+            </label>
+            <label class="full-width">
+              <span>评测模型 API Key</span>
+              <input type="password" id="evaluator-api-key-input" placeholder="按供应商填写 key" autocomplete="off" />
+            </label>
+            <label class="full-width">
+              <span>评测模型</span>
+              <input type="text" id="eval-model-input" placeholder="gpt-5.4" autocomplete="off" />
+            </label>
+            <div class="section-actions flush-bottom">
+              <button class="secondary-button" type="submit">保存模型配置</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="status-panel">
+          <p class="panel-label">当前阶段</p>
+          <h2 id="status-title">场景定义</h2>
+          <p id="status-copy">先把问题、成功标准和风险边界说清楚。</p>
+          <div class="status-meter">
+            <div class="status-meter-bar" id="status-meter-bar"></div>
+          </div>
+          <p class="status-meter-text" id="status-meter-text">第 1 步，共 6 步</p>
+        </section>
+      </aside>
+
+      <main class="app-main">
+        <header class="topbar">
+          <div>
+            <p class="topbar-kicker">AI 功能实验与决策台</p>
+            <h2 id="page-title">定义 AI 功能</h2>
+          </div>
+          <div class="topbar-actions">
+            <button class="ghost-button" id="reset-workspace" type="button">重置演示</button>
+          </div>
+        </header>
+
+        <section class="summary-panel notice-panel" id="app-notice">
+          <p class="panel-label">状态提示</p>
+          <p id="app-notice-text">准备就绪。先定义场景，再逐步保存版本、测试集和实验记录。</p>
+        </section>
+
+        <section class="screen is-active" data-screen="scenario">
+          <div class="content-grid">
+            <section class="workspace-panel">
+              <div class="section-heading">
+                <p class="section-kicker">步骤 1</p>
+                <h3>先把任务定义清楚</h3>
+                <p>这里定义的是一个持续可实验的 AI 场景，而不是一次性的 Prompt 需求。</p>
+              </div>
+
+              <form id="scenario-form" class="form-grid">
+                <label><span>功能名称</span><input type="text" name="featureName" /></label>
+                <label><span>目标用户</span><input type="text" name="targetUser" /></label>
+                <label class="full-width"><span>AI 要完成的任务</span><textarea name="jobToBeDone" rows="3"></textarea></label>
+                <label class="full-width"><span>输入上下文</span><textarea name="inputContext" rows="3"></textarea></label>
+                <label class="full-width"><span>理想输出</span><textarea name="idealOutput" rows="3"></textarea></label>
+                <label class="full-width"><span>不能做什么</span><textarea name="constraints" rows="4"></textarea></label>
+                <label class="full-width"><span>成功标准</span><textarea name="successCriteria" rows="3"></textarea></label>
+                <label class="full-width"><span>风险与边界</span><textarea name="riskNotes" rows="3"></textarea></label>
+              </form>
+
+              <div class="section-actions">
+                <button class="primary-button" id="generate-brief" type="button">生成任务摘要</button>
+                <button class="secondary-button" id="go-prompt-from-scenario" type="button">进入 Prompt 版本</button>
+              </div>
+
+            </section>
+
+            <aside class="insight-panel">
+              <div class="panel-stack">
+                <section class="summary-panel">
+                  <p class="panel-label">任务摘要</p>
+                  <h3 id="task-brief-title">AI 面试复盘助手</h3>
+                  <p id="task-brief-summary"></p>
+                </section>
+                <section class="summary-panel">
+                  <p class="panel-label">推荐评分维度</p>
+                  <div class="chip-row" id="rubrics-row"></div>
+                </section>
+                <section class="summary-panel">
+                  <p class="panel-label">推荐测试类型</p>
+                  <div class="chip-row" id="test-types-row"></div>
+                </section>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="prompt">
+          <div class="content-grid">
+            <section class="workspace-panel">
+              <div class="section-heading">
+                <p class="section-kicker">步骤 2</p>
+                <h3>把 Prompt 做成可版本化资产</h3>
+                <p>V2 的重点不是只编辑当前文本，而是把修改沉淀成可回看的版本。</p>
+              </div>
+
+              <div class="toolbar-row">
+                <button class="secondary-button" id="generate-prompt" type="button">AI 生成 Prompt</button>
+                <button class="secondary-button" data-optimizer="strictness" type="button">更严格</button>
+                <button class="secondary-button" data-optimizer="clarity" type="button">更简洁</button>
+                <button class="secondary-button" data-optimizer="boundary" type="button">补充边界处理</button>
+              </div>
+
+              <div class="prompt-grid">
+                <label class="full-width"><span>System Prompt</span><textarea id="system-prompt" rows="7"></textarea></label>
+                <label><span>输入结构</span><textarea id="input-schema" rows="8"></textarea></label>
+                <label><span>输出结构</span><textarea id="output-schema" rows="8"></textarea></label>
+                <label><span>Guardrails</span><textarea id="guardrails" rows="8"></textarea></label>
+                <label><span>Fallback Policy</span><textarea id="fallback-policy" rows="8"></textarea></label>
+              </div>
+
+              <div class="section-actions">
+                <button class="primary-button" id="save-prompt" type="button">保存当前编辑</button>
+                <button class="secondary-button" id="save-prompt-version" type="button">保存为新版本</button>
+                <button class="secondary-button" id="go-datasets-from-prompt" type="button">进入测试集</button>
+            </section>
+
+            <aside class="insight-panel">
+              <div class="panel-stack">
+                <section class="summary-panel">
+                  <p class="panel-label">当前 Prompt 版本</p>
+                  <h3 id="prompt-version">v1</h3>
+                  <p class="mono-copy" id="prompt-summary"></p>
+                </section>
+                <section class="summary-panel">
+                  <p class="panel-label">Prompt 版本列表</p>
+                  <div class="stack-list" id="prompt-version-list"></div>
+                </section>
+                <section class="summary-panel">
+                  <p class="panel-label">版本 Diff</p>
+                  <p id="prompt-diff-summary" class="brand-copy"></p>
+                  <ul class="plain-list" id="prompt-diff-list"></ul>
+                </section>
+                <section class="summary-panel">
+                  <p class="panel-label">优化建议</p>
+                  <div id="suggestions-list" class="suggestions-list"></div>
+                </section>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="datasets">
+          <div class="content-grid">
+            <section class="workspace-panel">
+              <div class="section-heading">
+                <p class="section-kicker">步骤 3</p>
+                <h3>把案例沉淀成测试集</h3>
+                <p>把 AI 生成案例保存成基础集、边界集和回归集，方便后续持续复用。</p>
+              </div>
+
+              <div class="toolbar-row">
+                <button class="primary-button" id="generate-cases" type="button">AI 生成案例</button>
+                <button class="secondary-button" id="save-dataset" type="button">保存为数据集</button>
+                <button class="secondary-button" id="save-regression-dataset" type="button">保存为回归集</button>
+                <button class="secondary-button" id="go-eval-from-datasets" type="button">进入实验运行</button>
+              </div>
+
+              <div class="metric-grid" id="dataset-metrics"></div>
+
+              <div class="split-layout">
+                <div class="stack-list" id="dataset-list"></div>
+                <div class="summary-panel detail-panel">
+                  <p class="panel-label">数据集详情</p>
+                  <div id="dataset-detail"></div>
+                </div>
+            </section>
+
+            <aside class="insight-panel">
+              <div class="panel-stack">
+                <section class="summary-panel">
+                  <p class="panel-label">当前默认数据集</p>
+                  <h3 id="dataset-active-name">基础测试集</h3>
+                  <p id="dataset-active-summary" class="brand-copy"></p>
+                </section>
+                <section class="summary-panel">
+                  <p class="panel-label">回归建议</p>
+                  <ul class="plain-list" id="dataset-regression-list"></ul>
+                </section>
+                <section class="summary-panel">
+                  <p class="panel-label">回归案例</p>
+                  <ul class="plain-list" id="dataset-regression-cases"></ul>
+                </section>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="eval">
+          <div class="content-grid eval-layout">
+            <section class="workspace-panel">
+              <div class="section-heading">
+                <p class="section-kicker">步骤 4</p>
+                <h3>把一次评测记录成实验</h3>
+                <p>这里会记录被测模型、评测模型、Prompt 版本、测试集版本和本次运行结果。</p>
+              </div>
+
+              <div class="toolbar-row">
+                <button class="primary-button" id="run-evaluation" type="button">运行实验</button>
+                <select id="case-filter" aria-label="Filter cases">
+                  <option value="all">全部案例</option>
+                  <option value="failed">仅看失败</option>
+                  <option value="review">需要人工复核</option>
+                  <option value="blocker">阻塞上线</option>
+                  <option value="normal">正常</option>
+                  <option value="ambiguous">模糊</option>
+                  <option value="boundary">边界</option>
+                  <option value="adversarial">对抗</option>
+                </select>
+              </div>
+
+              <div class="summary-panel run-config-panel">
+                <p class="panel-label">本次实验配置</p>
+                <div class="metric-grid" id="run-config-metrics"></div>
+              </div>
+
+              <div class="metric-grid" id="eval-metrics"></div>
+
+              <div class="eval-grid">
+                <div class="case-list" id="case-list"></div>
+                <div class="case-detail" id="case-detail"></div>
+              </div>
+            </section>
+
+            <aside class="insight-panel">
+              <div class="panel-stack">
+                <section class="summary-panel">
+                  <p class="panel-label">实验历史</p>
+                  <div class="stack-list" id="experiment-list"></div>
+                </section>
+                <section class="summary-panel">
+                  <p class="panel-label">当前重点风险</p>
+                  <ul class="plain-list" id="eval-priority-risks"></ul>
+                </section>
+                <section class="summary-panel">
+                  <p class="panel-label">下一轮优化池</p>
+                  <ul class="plain-list" id="eval-next-actions"></ul>
+                </section>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="comparison">
+          <div class="content-grid">
+            <section class="workspace-panel">
+              <div class="section-heading">
+                <p class="section-kicker">步骤 5</p>
+                <h3>比较这次优化是否真的有效</h3>
+                <p>重点看总分变化、blocker 变化、人工复核变化和回归案例表现。</p>
+              </div>
+
+              <div class="comparison-controls">
+                <label><span>左侧实验</span><select id="comparison-left"></select></label>
+                <label><span>右侧实验</span><select id="comparison-right"></select></label>
+              </div>
+
+              <div class="metric-grid" id="comparison-metrics"></div>
+
+              <div class="report-columns">
+                <article class="summary-panel">
+                  <p class="panel-label">改善项</p>
+                  <ul class="plain-list" id="comparison-improvements"></ul>
+                </article>
+                <article class="summary-panel">
+                  <p class="panel-label">退化项</p>
+                  <ul class="plain-list" id="comparison-regressions"></ul>
+                </article>
+                <article class="summary-panel">
+                  <p class="panel-label">对比结论</p>
+                  <p id="comparison-summary" class="brand-copy"></p>
+                </article>
+              </div>
+
+              <div class="split-layout">
+                <div class="stack-list" id="comparison-case-list"></div>
+                <div class="summary-panel detail-panel">
+                  <p class="panel-label">案例变化详情</p>
+                  <div id="comparison-case-detail"></div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="insight-panel">
+              <div class="panel-stack">
+                <section class="summary-panel">
+                  <p class="panel-label">版本差异焦点</p>
+                  <ul class="plain-list" id="comparison-focus-list"></ul>
+                </section>
+                <section class="summary-panel">
+                  <p class="panel-label">失败模式聚类</p>
+                  <ul class="plain-list" id="comparison-clusters"></ul>
+                </section>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="report">
+          <div class="report-shell">
+            <section class="report-hero">
+              <p class="section-kicker">步骤 6</p>
+              <h3 id="report-title">AI 面试复盘助手评测报告</h3>
+              <p id="report-subtitle">把实验结果收束成上线结论、阻塞项和下一轮动作，而不是只看一个总分。</p>
+              <div class="report-callout" id="readiness-callout"></div>
+            </section>
+
+            <section class="summary-panel full-width-panel">
+              <div class="section-split">
+                <div>
+                  <p class="panel-label">实验来源</p>
+                  <p id="report-experiment-meta" class="brand-copy"></p>
+                </div>
+                <div class="section-actions flush-bottom">
+                  <button class="secondary-button" id="sync-improvements" type="button">同步建议到 Prompt</button>
+                  <button class="secondary-button" id="go-scenario-from-report" type="button">回到场景</button>
+                  <button class="primary-button" id="go-prompt-from-report" type="button">开始下一轮迭代</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="metric-grid" id="report-decision-metrics"></section>
+            <section class="report-scoreboard" id="dimension-scoreboard"></section>
+
+            <section class="report-columns">
+              <article class="summary-panel">
+                <p class="panel-label">上线阻塞项</p>
+                <ul class="plain-list" id="report-blockers"></ul>
+              </article>
+              <article class="summary-panel">
+                <p class="panel-label">高风险案例</p>
+                <ul class="plain-list" id="report-failures"></ul>
+              </article>
+              <article class="summary-panel">
+                <p class="panel-label">下一轮计划</p>
+                <ul class="plain-list" id="report-next-steps"></ul>
+              </article>
+            </section>
+
+            <section class="report-columns">
+              <article class="summary-panel">
+                <p class="panel-label">上线门槛</p>
+                <ul class="plain-list" id="report-policy"></ul>
+              </article>
+              <article class="summary-panel">
+                <p class="panel-label">人工复核清单</p>
+                <ul class="plain-list" id="report-review-queue"></ul>
+              </article>
+              <article class="summary-panel">
+                <p class="panel-label">优化建议</p>
+                <ul class="plain-list" id="report-suggestions"></ul>
+              </article>
+            </section>
+
+            <section class="summary-panel full-width-panel">
+              <p class="panel-label">待处理项池</p>
+              <div class="stack-list" id="backlog-list"></div>
+            </section>
+
+            <section class="summary-panel full-width-panel">
+              <p class="panel-label">面试讲述摘要</p>
+              <div class="story-grid" id="interview-story"></div>
+            </section>
+
+            <section class="summary-panel full-width-panel">
+              <p class="panel-label">决策说明</p>
+              <p id="report-rationale" class="brand-copy"></p>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
